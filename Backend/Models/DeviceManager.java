@@ -39,5 +39,10 @@ public class DeviceManager {
         deviceCount++;
         return true;
     }
+
+    public boolean searchDevice(String deviceId)
+    {
+        
+    }
         
 }
