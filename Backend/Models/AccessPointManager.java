@@ -1,6 +1,6 @@
 class AccessPointManager{
 
-    HashMap<String, Ap> e ;
+    private HashMap<String, Ap> e ;
 
     public AccessPointManager(int capacity) {
     if(capacity <= 0){
@@ -41,7 +41,7 @@ class AccessPointManager{
             return false;
         }
         int devicecount = searchvalue.getDeviceCount();
-        if(devicecount <= 0){
+        if(devicecount > 0){
             return false;
         }
         e.remove(id);
