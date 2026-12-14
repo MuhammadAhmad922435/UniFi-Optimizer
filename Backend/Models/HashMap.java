@@ -16,7 +16,6 @@ public class HashMap<K, V> {
     private Entry<K, V>[] buckets;
     private int size;
 
-    @SuppressWarnings("unchecked")
     public HashMap(int capacity) {
         buckets = (Entry<K, V>[]) new Entry[capacity];
     }
@@ -75,6 +74,22 @@ public class HashMap<K, V> {
         }
     }
 
+    public Object[] values() {
+    Object[] result = new Object[size];
+    int index = 0;
+
+    for (int i = 0; i < buckets.length; i++) {
+        Entry<K, V> curr = buckets[i];
+
+        while (curr != null) {
+            result[index] = curr.value;
+            index++;
+            curr = curr.next;
+        }
+    }
+
+    return result;
+}
     public boolean containsKey(K key) {
         return get(key) != null;
     }
