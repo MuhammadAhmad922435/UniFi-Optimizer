@@ -40,7 +40,7 @@ class Ap{
         return currBandWidth;
     }
     public void setCurrentBandWidth(double bandWidth){
-        if(bandWidth > 0 && bandWidth < getMaxBandthWidth() ){
+        if(bandWidth >= 0 && bandWidth <= getMaxBandthWidth() ){
         this.currBandWidth = bandWidth;
         }
         
@@ -48,7 +48,7 @@ class Ap{
     public int getDeviceCount(){
         return deviceCount;
     }
-    public void setDeviceCount(int devCount){
+    private void setDeviceCount(int devCount){
         this.deviceCount = devCount;
     }
     public int getmaxDevice(){
@@ -56,6 +56,9 @@ class Ap{
     }
     public boolean checkIsOnline(){
         return isOnline;
+    }
+    public void setonline(boolean status){
+        this.isOnline = status;
     }
 
     public devices checkFirst(){
@@ -73,6 +76,9 @@ class Ap{
     public boolean addDevice(String id){
         devices newDev = new devices(id);
         devices curr = checkFirst();
+        if (id == null || id.trim().isEmpty()) {
+        return false;
+}
         if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && !searchdevice(id)){
         if(curr == null){
             head = newDev;
@@ -97,12 +103,13 @@ class Ap{
         }
         if(curr.getId().equalsIgnoreCase(id)){
             head = curr.next;
-            setDeviceCount(getAvailableDeviceCount() - 1);
+            setDeviceCount(getDeviceCount() - 1);
             return true;
         }
         while(curr.next != null){
             if(curr.next.getId().equalsIgnoreCase(id)){
                 curr.next = curr.next.next; 
+                setDeviceCount(getDeviceCount() - 1);
                 return true;
             }
             curr = curr.next;
