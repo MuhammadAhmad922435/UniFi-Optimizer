@@ -15,9 +15,29 @@ public class DeviceManager {
     private int deviceCount;
 
 
-    public boolean addMobileDeviec(MobileDevices device)
+    public boolean addMobileDevice(MobileDevices device)
     {
-        
+        if (device == null)
+        {
+            return false;
+        }
+
+        Node newNode = new Node(device);
+        if(head == null)
+        {
+            head = newNode;
+            deviceCount++; 
+            return true;
+        }
+
+        Node current = head;
+        while(current.next!=null)
+        {
+        current = current.next;
+        }
+        current.next = newNode;
+        deviceCount++;
+        return true;
     }
         
 }
