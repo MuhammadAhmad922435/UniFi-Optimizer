@@ -46,11 +46,21 @@ public void updateBandwidthUsage(double bandwidthUsage) {
         this.bandwidthUsage = bandwidthUsage;
     }
 
-    public void updateInteractionCount(int interactionCount) {
-        this.interactionCount = interactionCount;
+    public void updateInteractionCount( ) {
+        this.interactionCount++;
     }
 
     public void updateCurrentAp(String currentAp) {
         this.currentAp = currentAp;
+    }
+
+
+public String getDeviceInfo() {
+  return "Device ID: " + deviceId +
+           "\nDevice Name: " + deviceName +
+           "\nMAC Address: " + macAddress +
+           "\nBandwidth Usage: " + bandwidthUsage +
+           "\nInteraction Count: " + interactionCount +
+           "\nCurrent AP: " + currentAp;
     }
 }
