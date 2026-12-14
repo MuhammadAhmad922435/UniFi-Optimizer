@@ -50,4 +50,8 @@ class AccessPointManager{
     public int getApCount(){
         return e.size();
     }
+
+    public Ap searchLeastAp(MobileDevices device){
+
+    }
 }
