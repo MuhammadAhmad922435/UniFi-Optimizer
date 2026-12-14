@@ -1,7 +1,7 @@
 public class DeviceManager {
 
     private class Node
-    {
+    { 
         MobileDevices device;
         Node next;
         Node(MobileDevices device)
@@ -40,9 +40,25 @@ public class DeviceManager {
         return true;
     }
 
-    public boolean searchDevice(String deviceId)
+  public boolean searchDevice(String deviceId)
+{
+    if (deviceId == null || deviceId.trim().isEmpty())
     {
-        
+        return false;
     }
-        
+
+    Node current = head;
+
+    while (current != null)
+    {
+        if (current.device.getDeviceId().equalsIgnoreCase(deviceId))
+        {
+            return true;
+        }
+
+        current = current.next;
+    }
+
+    return false;
+}  
 }
