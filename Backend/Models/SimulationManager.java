@@ -45,10 +45,11 @@ class SimulationManager{
             int interactionCount = 0;
             String currentAp = null;
             MobileDevices newMobile = new MobileDevices(MobileId , MobileName , MacAddress , bandWidthUsage , interactionCount , currentAp);
-            boolean addMobile = DeviceManager.addMobileDevice(newMobile);
-            if(addAp){
-                countAddedAp++;
+            boolean addMobile = devManager.addMobileDevice(newMobile);
+            if(addMobile){
+                countAddMobiles++;
             }
         }
+        int countfailedMobile =  count - countAddMobiles;
     }
 }
