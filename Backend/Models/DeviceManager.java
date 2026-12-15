@@ -58,4 +58,9 @@ public boolean removeMobileDevice(String deviceId) {
 public int getDeviceCount() {
     return devices.size();
 }
+
+public Object[] getAllDevices() {
+    return devices.values();
+}
+
 }
