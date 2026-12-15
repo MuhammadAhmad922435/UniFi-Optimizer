@@ -63,4 +63,27 @@ public Object[] getAllDevices() {
     return devices.values();
 }
 
+public String getDisplayInfo() {
+
+    Object[] allDevices = getAllDevices();
+    StringBuilder info = new StringBuilder();
+
+    if (allDevices.length == 0) {
+        return "No Mobile Devices Registered";
+    }
+
+    info.append("Total Mobile Devices: ")
+        .append(getDeviceCount()).append("\n\n");
+
+    for (int i = 0; i < allDevices.length; i++) {
+
+        MobileDevices currentDevice = (MobileDevices) allDevices[i];
+
+        info.append(currentDevice.getDeviceInfo());
+        info.append("\n----------------------------\n");
+    }
+
+    return info.toString();
+}
+
 }
