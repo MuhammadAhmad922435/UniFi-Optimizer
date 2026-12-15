@@ -6,6 +6,7 @@ public class MobileDevices {
     private double bandwidthUsage;
     private int interactionCount;
     private String currentAp;
+    public MobileDevices next;
     
 
 
@@ -16,6 +17,7 @@ public MobileDevices(String deviceId, String deviceName, String macAddress, doub
         this.bandwidthUsage = bandwidthUsage;
         this.interactionCount = interactionCount;
         this.currentAp = currentAp;
+        this.next = null;
     }
 
     public String getDeviceId() {

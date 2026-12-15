@@ -39,7 +39,8 @@ class SimulationManager{
         int countAddMobiles = 0;
         for(int i = 1 ; i <= count ; i++){
             String MobileId = "Mobile " + i;
-            if(devManager.searchDevice(MobileId)){
+            MobileDevices mobile = devManager.searchDevice(MobileId);
+            if(mobile.){
                continue;
             }
             String MobileName = "Mobile Device " + i;

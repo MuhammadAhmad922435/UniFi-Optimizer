@@ -7,7 +7,7 @@ class Ap{
     private int deviceCount;
     private int maxDevices;
     private boolean isOnline;
-    private devices head;
+    private MobileDevices head;
 
     public Ap(String ap , String apName , String macAddress , double maxBandWidth , int maxDevice){
         this.ap = ap;
@@ -61,7 +61,7 @@ class Ap{
         this.isOnline = status;
     }
 
-    public devices checkFirst(){
+    public MobileDevices checkFirst(){
         return head;
     }
     public int getAvailableDeviceCount(){
@@ -73,22 +73,21 @@ class Ap{
 
 
 
-    public boolean addDevice(String id){
-        devices newDev = new devices(id);
-        devices curr = checkFirst();
-        if (id == null || id.trim().isEmpty()) {
+    public boolean addDevice(MobileDevices device){
+        MobileDevices curr = checkFirst();
+        if (device == null) {
         return false;
 }
-        if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && !searchdevice(id)){
+        if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) != null){
         if(curr == null){
-            head = newDev;
+            head = device;
             setDeviceCount(getDeviceCount() + 1);
             return true;
         }
         while(curr.next != null){
             curr = curr.next;
         }
-        curr.next = newDev;
+        curr.next = device;
         setDeviceCount(getDeviceCount() + 1);
         return true;
 }
@@ -97,17 +96,17 @@ class Ap{
     }
 
     public boolean removeDevice(String id){
-        devices curr = head;
+        MobileDevices curr = head;
         if(curr == null){
             return false;
         }
-        if(curr.getId().equalsIgnoreCase(id)){
+        if(curr.getDeviceId().equalsIgnoreCase(id)){
             head = curr.next;
             setDeviceCount(getDeviceCount() - 1);
             return true;
         }
         while(curr.next != null){
-            if(curr.next.getId().equalsIgnoreCase(id)){
+            if(curr.next.getDeviceId().equalsIgnoreCase(id)){
                 curr.next = curr.next.next; 
                 setDeviceCount(getDeviceCount() - 1);
                 return true;
@@ -117,18 +116,18 @@ class Ap{
         return false;
     }
 
-    public boolean searchdevice(String id){
-        devices curr = head;
+    public MobileDevices searchdevice(String id){
+        MobileDevices curr = head;
         if(curr == null){
-            return false;
+            return null;
         }
         while(curr != null){
-            if(curr.getId().equalsIgnoreCase(id)){
-                return true;
+            if(curr.getDeviceId().equalsIgnoreCase(id)){
+                return curr;
             }
             curr = curr.next;
         }
-        return false;
+        return null;
     }
     
     public double calculateLoad(){
@@ -172,7 +171,7 @@ class Ap{
 
     info.append("\nConnected Devices:\n");
 
-    devices curr = head;
+    MobileDevices curr = head;
     int count = 1;
 
     if (curr == null) {
@@ -181,7 +180,7 @@ class Ap{
 
     while (curr != null) {
         info.append(count).append(". ")
-            .append(curr.getId()).append("\n");
+            .append(curr.getDeviceId()).append("\n");
 
         curr = curr.next;
         count++;
