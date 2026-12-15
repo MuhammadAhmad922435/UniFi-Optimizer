@@ -1,6 +1,6 @@
 class AccessPointManager{
 
-    HashMap<String, Ap> e ;
+    private HashMap<String, Ap> e ;
 
     public AccessPointManager(int capacity) {
     if(capacity <= 0){
@@ -41,7 +41,7 @@ class AccessPointManager{
             return false;
         }
         int devicecount = searchvalue.getDeviceCount();
-        if(devicecount <= 0){
+        if(devicecount > 0){
             return false;
         }
         e.remove(id);
@@ -54,4 +54,67 @@ class AccessPointManager{
     public Ap searchLeastAp(MobileDevices device){
 
     }
+
+    public int countOverloadAp(){
+        Object[] devices = e.values();
+        int count = 0;
+        for(int i = 0 ; i < devices.length ; i++){
+            Ap device = (Ap) devices[i];
+            if(device.isOverLoad()){
+                count++;
+            }
+        }
+        return count;
+    }
+    public int countOnlineAp(){
+        Object[] devices = e.values();
+        int count = 0;
+        for(int i = 0 ; i < devices.length ; i++){
+            Ap device = (Ap) devices[i];
+            if(device.checkIsOnline()){
+                count++;
+            }
+        }
+        return count;
+    }
+    public double countOverallMaxBandWidth(){
+        Object[] devices = e.values();
+        double sum = 0;
+        for(int i = 0 ; i < devices.length ; i++){
+            Ap device = (Ap) devices[i];
+            sum = sum + device.getMaxBandthWidth();
+        }
+        return sum;
+       
+    }
+    public double countTotalBandWidthUsed(){
+        Object[] devices = e.values();
+        double sum = 0;
+        for(int i = 0 ; i < devices.length ; i++){
+            Ap device = (Ap) devices[i];
+            sum = sum + device.getCurrBandWidth();
+        }
+        return sum;
+       
+    }
+    public String getDisplayInfo() {
+    Object[] accessPoints = e.values();
+    StringBuilder info = new StringBuilder();
+
+    if (accessPoints.length == 0) {
+        return "No Access Points Registered";
+    }
+
+    info.append("Total Access Points: ")
+        .append(getApCount()).append("\n\n");
+
+    for (int i = 0; i < accessPoints.length; i++) {
+        Ap currentAp = (Ap) accessPoints[i];
+
+        info.append(currentAp.getDisplayInfo());
+        info.append("\n----------------------------\n");
+    }
+
+    return info.toString();
+}
 }
