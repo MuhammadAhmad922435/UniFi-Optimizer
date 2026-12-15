@@ -60,7 +60,7 @@ class AccessPointManager{
         Object[] Aps = e.values();
         Ap bestAp = null;
         double leastLoad = Double.POSITIVE_INFINITY;
-        for(int i = 0 ; i < Aps.length - 1 ;i++){
+        for(int i = 0 ; i < Aps.length ;i++){
             Ap AccessPoint = (Ap) Aps[i];
             if(AccessPoint.checkIsOnline() && AccessPoint.getAvailableDeviceCount() > 0 && AccessPoint.getAvailableBandWidth() >= device.getBandwidthUsage() 
             && !AccessPoint.getAp().equals(device.getCurrentAp())
