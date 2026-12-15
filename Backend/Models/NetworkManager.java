@@ -15,8 +15,12 @@ class NetworkManager{
         }
 
         public boolean deleteMobileDevice(MobileDevices device){
-            if(device.getCurrentAp() == null){
+            if(device == null){
                 return false;
+            }
+            if(device.getCurrentAp() == null){
+                return deviceManager.removeMobileDevice(device.getDeviceId());
+
             }
             String currentId = device.getCurrentAp();
             Ap AccessPoint = apManager.searchAp(currentId);
@@ -26,8 +30,10 @@ class NetworkManager{
             boolean checkDelete = AccessPoint.removeDevice(device.getDeviceId());
             if(checkDelete){
                 AccessPoint.setCurrentBandWidth(AccessPoint.getCurrBandWidth() - device.getBandwidthUsage());
-                deviceManager.removeMobileDevice(device.getDeviceId());
-                return true;
+                if(deviceManager.removeMobileDevice(device.getDeviceId())){
+                    return true;
+                }
+                
             }
             return false;
 
