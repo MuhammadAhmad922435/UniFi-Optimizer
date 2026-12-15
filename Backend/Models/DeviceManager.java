@@ -1,7 +1,7 @@
 public class DeviceManager 
 {
     private HashMap<String, MobileDevices> devices;
-    
+
     public DeviceManager(int capacity) {
     if (capacity <= 0) {
         throw new IllegalArgumentException("Invalid capacity");
@@ -46,13 +46,15 @@ public boolean removeMobileDevice(String deviceId) {
         return false;
     }
 
-    if (!devices.containsKey(deviceId)) {
+    MobileDevices device = searchDevice(deviceId);
+    if(device == null){
         return false;
     }
-
+    if(device.getCurrentAp() != null){
+        return false;
+    }
+    
     devices.remove(deviceId);
-    Ap searched = 
-
     return true;
 }
 
