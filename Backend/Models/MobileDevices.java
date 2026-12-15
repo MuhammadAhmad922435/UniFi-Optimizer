@@ -63,7 +63,7 @@ public void updateBandwidthUsage(double bandwidthUsage) {
     }
 
     public void updateCurrentAp(String currentAp) {
-        if(!currentAp.trim().isEmpty()){
+        if(currentAp == null || !currentAp.trim().isEmpty()){
             this.currentAp = currentAp;
         }
        
