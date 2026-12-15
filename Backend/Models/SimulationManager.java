@@ -69,7 +69,7 @@ class SimulationManager{
        return true;
     }
     public double generateRandomBandwidth(){
-    int randomvalue =(int)Math.random();
-    return (randomvalue * 21) + 5;
+    int randomvalue =(int)(Math.random() * 21);
+    return randomvalue + 5;
 }
 }

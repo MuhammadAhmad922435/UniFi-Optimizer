@@ -78,10 +78,11 @@ class Ap{
         if (device == null) {
         return false;
 }
-        if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) != null){
+        if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) == null){
         if(curr == null){
             head = device;
             setDeviceCount(getDeviceCount() + 1);
+            curr.updateCurrentAp(ap);
             return true;
         }
         while(curr.next != null){
@@ -89,6 +90,7 @@ class Ap{
         }
         curr.next = device;
         setDeviceCount(getDeviceCount() + 1);
+        curr.updateCurrentAp(ap);
         return true;
 }
 
@@ -103,12 +105,15 @@ class Ap{
         if(curr.getDeviceId().equalsIgnoreCase(id)){
             head = curr.next;
             setDeviceCount(getDeviceCount() - 1);
+            curr.updateCurrentAp(ap);
             return true;
         }
         while(curr.next != null){
             if(curr.next.getDeviceId().equalsIgnoreCase(id)){
                 curr.next = curr.next.next; 
+                curr.next.next = null;
                 setDeviceCount(getDeviceCount() - 1);
+                curr.updateCurrentAp(ap);
                 return true;
             }
             curr = curr.next;
