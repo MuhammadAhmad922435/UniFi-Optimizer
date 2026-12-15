@@ -22,7 +22,7 @@ class SimulationManager{
         for(int i = 1 ; i <= count ; i++){
             String ApId = "Ap " + i;
             String ApName = "Access Point " + i;
-            String MacAddress = "02:00:00:00:00:" + i;
+            String MacAddress = "02:00:00:00:00:%02X" + i;
             Ap newAp = new Ap(ApId , ApName , MacAddress ,100 , 20);
             boolean addAp = apManager.addAp(newAp);
             if(addAp){
@@ -40,7 +40,7 @@ class SimulationManager{
         for(int i = 1 ; i <= count ; i++){
              String MobileId = "Mobile " + i;
             String MobileName = "Mobile Device " + i;
-            String MacAddress = "02:00:00:00:00:" + i;
+            String MacAddress = "02:00:00:00:01:%02X" + i;
             double bandWidthUsage = i * 3;
             int interactionCount = 0;
             String currentAp = null;
