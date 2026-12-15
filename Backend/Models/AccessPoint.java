@@ -111,8 +111,8 @@ class Ap{
         }
         while(curr.next != null){
             if(curr.next.getDeviceId().equalsIgnoreCase(id)){
-                curr.next = curr.next.next; 
                 MobileDevices node = curr.next;
+                curr.next = curr.next.next; 
                 node.next= null;
                 setDeviceCount(getDeviceCount() - 1);
                 curr.updateCurrentAp(null);
