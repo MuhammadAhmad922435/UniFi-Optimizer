@@ -1,4 +1,33 @@
-public class DeviceManager {
+public class DeviceManager 
+{
+    private HashMap<String, MobileDevices> devices;
 
-   
+    public DeviceManager(int capacity) {
+    if (capacity <= 0) {
+        throw new IllegalArgumentException("Invalid capacity");
+    }
+
+    devices = new HashMap<>(capacity);
+}
+
+public boolean addMobileDevice(MobileDevices device) {
+
+    if (device == null) {
+        return false;
+    }
+
+    String id = device.getDeviceId();
+
+    if (id == null || id.trim().isEmpty()) {
+        return false;
+    }
+
+    if (devices.containsKey(id)) {
+        return false;
+    }
+
+    devices.put(id, device);
+
+    return true;
+}
 }
