@@ -104,8 +104,9 @@ class Ap{
         }
         if(curr.getDeviceId().equalsIgnoreCase(id)){
             head = curr.next;
+            curr.next = null;
             setDeviceCount(getDeviceCount() - 1);
-            curr.updateCurrentAp(ap);
+            head.updateCurrentAp(null);
             return true;
         }
         while(curr.next != null){
@@ -113,7 +114,7 @@ class Ap{
                 curr.next = curr.next.next; 
                 curr.next.next = null;
                 setDeviceCount(getDeviceCount() - 1);
-                curr.updateCurrentAp(ap);
+                curr.updateCurrentAp(null);
                 return true;
             }
             curr = curr.next;
