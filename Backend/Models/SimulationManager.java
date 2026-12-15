@@ -44,7 +44,7 @@ class SimulationManager{
             }
             String MobileName = "Mobile Device " + i;
             String MacAddress = String.format("02:00:00:00:01:%02X" , i);
-            double bandWidthUsage = i * 3;
+            double bandWidthUsage = generateRandomBandwidth();
             int interactionCount = 0;
             String currentAp = null;
             MobileDevices newMobile = new MobileDevices(MobileId , MobileName , MacAddress , bandWidthUsage , interactionCount , currentAp);
@@ -67,4 +67,8 @@ class SimulationManager{
        searchedAp.setonline(status);
        return true;
     }
+    public double generateRandomBandwidth(){
+    int randomvalue =(int)Math.random();
+    return (randomvalue * 21) + 5;
+}
 }
