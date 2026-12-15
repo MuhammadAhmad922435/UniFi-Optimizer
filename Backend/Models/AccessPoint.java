@@ -86,7 +86,7 @@ class Ap{
         if(device.next != null){
             return false;
         }
-        if(device.getDeviceId() == null || device.getCurrentAp().trim().isEmpty()){
+        if(device.getDeviceId() == null || device.getDeviceId().trim().isEmpty()){
             return false;
         }
         if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) == null && device.getCurrentAp() == null){
