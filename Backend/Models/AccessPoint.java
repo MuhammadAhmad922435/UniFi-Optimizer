@@ -10,7 +10,7 @@ class Ap{
     private MobileDevices head;
 
     public Ap(String ap , String apName , String macAddress , double maxBandWidth , int maxDevice){
-        if(ap != null && maxBandWidth > 0 && Double.isFinite(maxBandWidth) && maxDevice > 0 ){
+        if(ap != null && !ap.trim().isEmpty() && maxBandWidth > 0 && Double.isFinite(maxBandWidth) && maxDevice > 0 ){
         this.ap = ap;
         this.apName = apName;
         this.macAddress = macAddress;
@@ -82,7 +82,13 @@ class Ap{
         MobileDevices curr = checkFirst();
         if (device == null) {
         return false;
-}
+        }
+        if(device.next != null){
+            return false;
+        }
+        if(device.getDeviceId() == null || device.getCurrentAp().trim().isEmpty()){
+            return false;
+        }
         if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) == null && device.getCurrentAp() == null){
         if(curr == null){
             head = device;
