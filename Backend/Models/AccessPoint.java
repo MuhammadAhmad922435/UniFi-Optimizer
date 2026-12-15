@@ -82,15 +82,15 @@ class Ap{
         if(curr == null){
             head = device;
             setDeviceCount(getDeviceCount() + 1);
-            curr.updateCurrentAp(ap);
+            head.updateCurrentAp(ap);
             return true;
         }
         while(curr.next != null){
             curr = curr.next;
         }
+        device.updateCurrentAp(ap);
         curr.next = device;
         setDeviceCount(getDeviceCount() + 1);
-        curr.updateCurrentAp(ap);
         return true;
 }
 
