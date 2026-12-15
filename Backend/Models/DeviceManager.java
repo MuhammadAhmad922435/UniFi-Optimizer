@@ -31,13 +31,13 @@ public boolean addMobileDevice(MobileDevices device) {
     return true;
 }
 
-public MobileDevices searchDevice(String deviceId) {
+public boolean searchDevice(String deviceId) {
 
     if (deviceId == null || deviceId.trim().isEmpty()) {
-        return null;
+        return false;
     }
 
-    return devices.get(deviceId);
+    return devices.containsKey(deviceId);
 }
 
 public boolean removeMobileDevice(String deviceId) {
@@ -53,5 +53,9 @@ public boolean removeMobileDevice(String deviceId) {
     devices.remove(deviceId);
 
     return true;
+}
+
+public int getDeviceCount() {
+    return devices.size();
 }
 }
