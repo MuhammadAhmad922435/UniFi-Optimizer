@@ -106,13 +106,14 @@ class Ap{
             head = curr.next;
             curr.next = null;
             setDeviceCount(getDeviceCount() - 1);
-            head.updateCurrentAp(null);
+            curr.updateCurrentAp(null);
             return true;
         }
         while(curr.next != null){
             if(curr.next.getDeviceId().equalsIgnoreCase(id)){
                 curr.next = curr.next.next; 
-                curr.next.next = null;
+                MobileDevices node = curr.next;
+                node.next= null;
                 setDeviceCount(getDeviceCount() - 1);
                 curr.updateCurrentAp(null);
                 return true;
