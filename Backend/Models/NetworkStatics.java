@@ -25,10 +25,24 @@ class NetworkStatics{
         return apManager.countOverallMaxBandWidth() - apManager.countTotalBandWidthUsed();
     }
     public double getOverloadApPercentage(){
-        return (apManager.countOverloadAp() / apManager.getApCount()) * 100;
+        double overloaded = apManager.countOverloadAp();
+        double total = apManager.getApCount();
+
+        if(total == 0){
+           return 0.0;
+        }
+
+        return (overloaded / total) * 100;
     }
     public double getOnlineApPercentage(){
-        return (apManager.countOnlineAp() / apManager.getApCount()) * 100;
+        double online = apManager.countOnlineAp();
+        double total = apManager.getApCount();
+
+        if(total == 0){
+           return 0.0;
+        }
+
+     return (online / total) * 100;
     }
     public boolean isNetworkOverload(){
         if(apManager.countOverloadAp() > 0){
