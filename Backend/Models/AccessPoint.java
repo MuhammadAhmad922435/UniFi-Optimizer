@@ -10,6 +10,7 @@ class Ap{
     private MobileDevices head;
 
     public Ap(String ap , String apName , String macAddress , double maxBandWidth , int maxDevice){
+        if(ap != null && maxBandWidth > 0 && Double.isFinite(maxBandWidth) && maxDevice > 0 ){
         this.ap = ap;
         this.apName = apName;
         this.macAddress = macAddress;
@@ -18,6 +19,10 @@ class Ap{
         this.maxDevices = maxDevice;
         this.head = null;
         this.isOnline = true;
+        }
+        else{
+            throw new IllegalArgumentException("Invalid Values");
+        }
 
     }
     public String getAp(){
@@ -78,7 +83,7 @@ class Ap{
         if (device == null) {
         return false;
 }
-        if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) == null){
+        if(!getAp().trim().isEmpty() && checkIsOnline() && getAvailableDeviceCount() > 0 && searchdevice(device.getDeviceId()) == null && device.getCurrentAp() == null){
         if(curr == null){
             head = device;
             setDeviceCount(getDeviceCount() + 1);
@@ -102,7 +107,7 @@ class Ap{
         if(curr == null){
             return false;
         }
-        if(curr.getDeviceId().equalsIgnoreCase(id)){
+        if(curr.getDeviceId().equals(id)){
             head = curr.next;
             curr.next = null;
             setDeviceCount(getDeviceCount() - 1);
@@ -110,12 +115,12 @@ class Ap{
             return true;
         }
         while(curr.next != null){
-            if(curr.next.getDeviceId().equalsIgnoreCase(id)){
+            if(curr.next.getDeviceId().equals(id)){
                 MobileDevices node = curr.next;
                 curr.next = curr.next.next; 
                 node.next= null;
                 setDeviceCount(getDeviceCount() - 1);
-                curr.updateCurrentAp(null);
+                node.updateCurrentAp(null);
                 return true;
             }
             curr = curr.next;
@@ -129,7 +134,7 @@ class Ap{
             return null;
         }
         while(curr != null){
-            if(curr.getDeviceId().equalsIgnoreCase(id)){
+            if(curr.getDeviceId().equals(id)){
                 return curr;
             }
             curr = curr.next;
