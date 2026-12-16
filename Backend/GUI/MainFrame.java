@@ -26,12 +26,13 @@ public class MainFrame extends JFrame {
     private final JLabel loadValue = metricValue();
     private final DefaultTableModel deviceModel = model("Device ID", "Name", "MAC", "Bandwidth", "Connected AP");
     private final DefaultTableModel apModel = model("AP ID", "Name", "Status", "Devices", "Bandwidth", "Load");
-    private final JTextArea topologyText = new JTextArea();
     private final JTextArea activityText = new JTextArea();
+    private final TopologyPanel topologyPanel;
 
     public MainFrame(GuiController controller) {
         super("UniFi Optimizer | Network Operations");
         this.controller = controller;
+        this.topologyPanel = new TopologyPanel(controller);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(1050, 680));
         setSize(1280, 800);
@@ -118,8 +119,6 @@ public class MainFrame extends JFrame {
         panel.add(note, BorderLayout.CENTER);
         return panel;
     }
-
-    private final TopologyPanel topologyPanel = new TopologyPanel(controller);
 
     private JPanel buildTopology() {
         JPanel panel = screen("Network Topology");
