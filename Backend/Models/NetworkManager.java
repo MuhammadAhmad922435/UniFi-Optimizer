@@ -77,4 +77,33 @@ class NetworkManager{
             }
             return false;
         }
+        public boolean TransferDevice(String devId , String newAp){
+            if(devId == null || newAp == null){
+                return false;
+            }
+            MobileDevices dev = deviceManager.searchDevice(devId);
+            if(dev == null){
+                return false;
+            }
+            String currentAp = dev.getCurrentAp();
+            if(currentAp == null || currentAp.equals(newAp)){
+                return false;
+            }
+            Ap AccessPoint = apManager.searchAp(newAp);
+            if(AccessPoint == null){
+                return false;
+            }
+            if(AccessPoint.checkIsOnline() && AccessPoint.getAvailableDeviceCount() > 0 && AccessPoint.getAvailableBandWidth() >= dev.getBandwidthUsage()){
+                boolean Disconnect = DisconnectDevice(devId);
+                if(!Disconnect){
+                    return false;
+                }
+                boolean Connected = connectDevice(newAp, devId);
+                if(Connected){
+                    return true;
+                }
+            }
+
+            return false;
+        }
         }
