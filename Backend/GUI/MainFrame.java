@@ -23,6 +23,7 @@ public class MainFrame extends JFrame {
     private final JLabel apValue = metricValue();
     private final JLabel deviceValue = metricValue();
     private final JLabel onlineValue = metricValue();
+    private final JLabel overloadedValue = metricValue();
     private final JLabel loadValue = metricValue();
     private final DefaultTableModel deviceModel = model("Device ID", "Name", "MAC", "Bandwidth", "Connected AP");
     private final DefaultTableModel apModel = model("AP ID", "Name", "Status", "Devices", "Bandwidth", "Load");
@@ -107,11 +108,12 @@ public class MainFrame extends JFrame {
 
     private JPanel buildDashboard() {
         JPanel panel = screen("Dashboard");
-        JPanel metrics = new JPanel(new GridLayout(1, 4, 12, 0));
+        JPanel metrics = new JPanel(new GridLayout(1, 5, 12, 0));
         metrics.setOpaque(false);
         metrics.add(metricCard("ACCESS POINTS", apValue));
         metrics.add(metricCard("REGISTERED DEVICES", deviceValue));
         metrics.add(metricCard("ONLINE ACCESS POINTS", onlineValue));
+        metrics.add(metricCard("OVERLOADED ACCESS POINTS", overloadedValue));
         metrics.add(metricCard("BANDWIDTH IN USE", loadValue));
         panel.add(metrics, BorderLayout.NORTH);
         JLabel note = new JLabel("<html><div style='padding:18px'>Live overview of the simulation. Use the navigation to manage devices, access points and network activity.</div></html>");
@@ -270,6 +272,7 @@ public class MainFrame extends JFrame {
         apValue.setText(String.valueOf(controller.getApCount()));
         deviceValue.setText(String.valueOf(controller.getDeviceCount()));
         onlineValue.setText(String.valueOf(controller.getOnlineApCount()));
+        overloadedValue.setText(String.valueOf(controller.getOverloadedApCount()));
         double max = controller.getMaxBandwidth();
         double used = controller.getUsedBandwidth();
         loadValue.setText(String.format(java.util.Locale.US, "%.1f / %.1f Mbps", used, max));
@@ -304,27 +307,6 @@ public class MainFrame extends JFrame {
     }
 
     private void refreshTopology() {
-        StringBuilder out = new StringBuilder();
-        Object[] aps = controller.getAccessPoints();
-        for (Object item : aps) {
-            Ap ap = (Ap) item;
-            out.append(ap.checkIsOnline() ? "[ONLINE] " : "[OFFLINE] ")
-               .append(ap.getAp()).append("  ").append(ap.getApName())
-               .append("  | Load: ").append(String.format(java.util.Locale.US, "%.1f%%", ap.calculateLoad()))
-               .append("\n");
-            Object[] devices = controller.getDevices();
-            for (Object dItem : devices) {
-                MobileDevices d = (MobileDevices) dItem;
-                if (ap.getAp().equals(d.getCurrentAp())) {
-                    out.append("    └── ").append(d.getDeviceId()).append("  ")
-                       .append(d.getDeviceName()).append("  | ")
-                       .append(String.format(java.util.Locale.US, "%.1f Mbps", d.getBandwidthUsage()))
-                       .append("\n");
-                }
-            }
-            out.append("\n");
-        }
-        if (aps.length == 0) out.append("No access points yet. Open Simulation to generate access points and devices.");
         topologyPanel.repaint();
         activityText.setText(joinActivity());
     }
