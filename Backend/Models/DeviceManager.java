@@ -1,5 +1,5 @@
-public class DeviceManager 
-{
+package Backend.Models;
+public class DeviceManager{
     private HashMap<String, MobileDevices> devices;
 
     public DeviceManager(int capacity) 

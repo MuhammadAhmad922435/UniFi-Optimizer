@@ -1,6 +1,5 @@
+package Backend.Models;
 public class HashMap<K, V> {
-
-    
     private static class Entry<K, V> {
         K key;
         V value;

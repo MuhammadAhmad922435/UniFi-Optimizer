@@ -1,3 +1,4 @@
+package Backend.Models;
 public class SimulationManager{
     private AccessPointManager apManager;
     private DeviceManager devManager;

@@ -1,4 +1,4 @@
-
+package Backend.Models;
 
 public class AccessPointManager{
 

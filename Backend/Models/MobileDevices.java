@@ -1,3 +1,4 @@
+package Backend.Models;
 public class MobileDevices {
 
     private String deviceId;
