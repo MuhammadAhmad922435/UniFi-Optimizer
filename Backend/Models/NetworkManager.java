@@ -22,11 +22,13 @@ class NetworkManager{
         if(ApBandwidth < MobileBandWidth){
             return false;
         }
-        AccessPoint.addDevice(MobileDev);
-        return true;
+        boolean checkAdd = AccessPoint.addDevice(MobileDev);
+        if(checkAdd){
+            return true;
+        }
+        return false;
     }
     
-
         public boolean deleteMobileDevice(MobileDevices device){
             if(device == null){
                 return false;
