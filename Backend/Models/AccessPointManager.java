@@ -1,6 +1,6 @@
 
 
-class AccessPointManager{
+public class AccessPointManager{
 
     private HashMap<String, Ap> e ;
 

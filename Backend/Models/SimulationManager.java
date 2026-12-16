@@ -1,4 +1,4 @@
-class SimulationManager{
+public class SimulationManager{
     private AccessPointManager apManager;
     private DeviceManager devManager;
     private NetworkManager networkManager;

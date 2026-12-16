@@ -1,6 +1,6 @@
 
 
-class NetworkManager{
+public class NetworkManager{
     private AccessPointManager apManager;
     private DeviceManager deviceManager;
         

@@ -1,7 +1,10 @@
+
+package Backend.Models;
+
 import java.util.Arrays;
 import java.util.Comparator;
 
-class Ap{
+public class Ap{
     private String ap;
     private String apName;
     private String macAddress;

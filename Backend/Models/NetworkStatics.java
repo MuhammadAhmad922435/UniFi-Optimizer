@@ -1,4 +1,4 @@
-class NetworkStatics{
+public class NetworkStatics{
     private AccessPointManager apManager;
     public NetworkStatics(AccessPointManager apManager){
         if(apManager != null){
@@ -76,7 +76,7 @@ class NetworkStatics{
     info.append("Online Maximum Bandwidth: ")
         .append(apManager.countOnlineMaxBandwidth())
         .append(" Mbps\n");
-        
+
     info.append("Used Bandwidth: ")
         .append(apManager.countTotalBandWidthUsed())
         .append(" Mbps\n");
