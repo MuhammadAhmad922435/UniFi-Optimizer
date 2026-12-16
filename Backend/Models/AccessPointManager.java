@@ -104,6 +104,7 @@ class AccessPointManager{
         for(int i = 0 ; i < devices.length ; i++){
             Ap device = (Ap) devices[i];
             sum = sum + device.getMaxBandthWidth();
+
         }
         return sum;
        
@@ -137,5 +138,8 @@ class AccessPointManager{
     }
 
     return info.toString();
+}
+public Object[] getAllAccessPoints() {
+    return e.values();
 }
 }
