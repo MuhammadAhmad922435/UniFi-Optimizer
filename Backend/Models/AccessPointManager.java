@@ -1,3 +1,5 @@
+
+
 class AccessPointManager{
 
     private HashMap<String, Ap> e ;
@@ -52,6 +54,25 @@ class AccessPointManager{
     }
 
     public Ap searchLeastAp(MobileDevices device){
+        if(device ==null){
+            return null;
+        }
+        Object[] Aps = e.values();
+        Ap bestAp = null;
+        double leastLoad = Double.POSITIVE_INFINITY;
+        for(int i = 0 ; i < Aps.length ;i++){
+            Ap AccessPoint = (Ap) Aps[i];
+            if(AccessPoint.checkIsOnline() && AccessPoint.getAvailableDeviceCount() > 0 && AccessPoint.getAvailableBandWidth() >= device.getBandwidthUsage() 
+            && !AccessPoint.getAp().equals(device.getCurrentAp())
+            ){
+                double load = ((AccessPoint.getCurrBandWidth() + device.getBandwidthUsage()) / AccessPoint.getMaxBandthWidth()) * 100;
+                if(load < leastLoad){
+                    leastLoad = load;
+                    bestAp = AccessPoint;
+                }
+            }
+        }
+        return bestAp;
 
     }
 

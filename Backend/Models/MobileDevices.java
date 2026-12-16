@@ -6,16 +6,25 @@ public class MobileDevices {
     private double bandwidthUsage;
     private int interactionCount;
     private String currentAp;
+    public MobileDevices next;
     
 
 
 public MobileDevices(String deviceId, String deviceName, String macAddress, double bandwidthUsage, int interactionCount, String currentAp) {
+    if(deviceId != null && !deviceId.trim().isEmpty() && deviceName != null && !deviceName.trim().isEmpty() && macAddress != null && !macAddress.trim().isEmpty()
+    && bandwidthUsage >= 0 && Double.isFinite(bandwidthUsage) && interactionCount >= 0 && currentAp ==null
+    ){
         this.deviceId = deviceId;
         this.deviceName = deviceName;
         this.macAddress = macAddress;
         this.bandwidthUsage = bandwidthUsage;
         this.interactionCount = interactionCount;
         this.currentAp = currentAp;
+        this.next = null;
+        }
+        else{
+            throw new IllegalArgumentException("Invalid values");
+        }
     }
 
     public String getDeviceId() {
@@ -43,7 +52,10 @@ public MobileDevices(String deviceId, String deviceName, String macAddress, doub
     }
 
 public void updateBandwidthUsage(double bandwidthUsage) {
+    if(bandwidthUsage >= 0 && Double.isFinite(bandwidthUsage)){
         this.bandwidthUsage = bandwidthUsage;
+    }
+        
     }
 
     public void updateInteractionCount( ) {
@@ -51,7 +63,10 @@ public void updateBandwidthUsage(double bandwidthUsage) {
     }
 
     public void updateCurrentAp(String currentAp) {
-        this.currentAp = currentAp;
+        if(currentAp == null || !currentAp.trim().isEmpty()){
+            this.currentAp = currentAp;
+        }
+       
     }
 
 

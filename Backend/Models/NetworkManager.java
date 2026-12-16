@@ -12,6 +12,30 @@ class NetworkManager{
         if(ApId == null || devId == null || ApId.trim().isEmpty() || devId.trim().isEmpty()){
             return false;
         }
-        
+        }
+
+        public boolean deleteMobileDevice(MobileDevices device){
+            if(device == null){
+                return false;
+            }
+            if(device.getCurrentAp() == null){
+                return deviceManager.removeMobileDevice(device.getDeviceId());
+
+            }
+            String currentId = device.getCurrentAp();
+            Ap AccessPoint = apManager.searchAp(currentId);
+            if(AccessPoint == null){
+                return false;
+            }
+            boolean checkDelete = AccessPoint.removeDevice(device.getDeviceId());
+            if(checkDelete){
+                AccessPoint.setCurrentBandWidth(AccessPoint.getCurrBandWidth() - device.getBandwidthUsage());
+                if(deviceManager.removeMobileDevice(device.getDeviceId())){
+                    return true;
+                }
+                
+            }
+            return false;
+
         }
         }

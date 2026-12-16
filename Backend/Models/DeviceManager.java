@@ -48,12 +48,15 @@ public boolean removeMobileDevice(String deviceId) {
         return false;
     }
 
-    if (!devices.containsKey(deviceId)) {
+    MobileDevices device = searchDevice(deviceId);
+    if(device == null){
         return false;
     }
-
+    if(device.getCurrentAp() != null){
+        return false;
+    }
+    
     devices.remove(deviceId);
-
     return true;
 }
 
