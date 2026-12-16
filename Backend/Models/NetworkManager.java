@@ -241,4 +241,27 @@ class NetworkManager{
             }
             return transferCounter;
         }
+        public int handleOfflineAp(String apId){
+            if(apId == null || apId.trim().isEmpty()){
+                 return 0;
+              }
+             Ap AccessPoint = apManager.searchAp(apId);
+                if(AccessPoint == null || AccessPoint.checkIsOnline()){
+                   return 0;
+                 }
+            MobileDevices[] devices = AccessPoint.getDevicesByBandwidth();
+            int transferCounter = 0;
+            for(int i = 0; i < devices.length; i++){
+           String devId = devices[i].getDeviceId();
+            boolean disconnected = DisconnectDevice(devId);
+            if(!disconnected){
+            continue;
+           }
+           boolean connected = autoConnect(devId);
+           if(connected){
+            transferCounter++;
+            }
+        }
+           return transferCounter;
+        }
         }
