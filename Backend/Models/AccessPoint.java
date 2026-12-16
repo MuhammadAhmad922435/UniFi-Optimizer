@@ -209,7 +209,7 @@ class Ap{
 
     return info.toString();
 }
-public MobileDevices[] getDevicesesByBandwidth(){
+public MobileDevices[] getDevicesByBandwidth(){
     MobileDevices[] devices = new MobileDevices[getDeviceCount()];
     MobileDevices curr = checkFirst();
     int index = 0;

@@ -215,10 +215,13 @@ class NetworkManager{
                 boolean checkOnline = AccessPoint.checkIsOnline();
                 boolean isOverLoad = AccessPoint.isOverLoad();
                 if(checkOnline && isOverLoad){
-                    MobileDevices[] devices = AccessPoint.getDevicesesByBandwidth();
-                    for(int j  = 0 ; i < devices.length ; j++){
+                    MobileDevices[] devices = AccessPoint.getDevicesByBandwidth();
+                    for(int j  = 0 ; j < devices.length ; j++){
                         if(!AccessPoint.isOverLoad()){
                             break;
+                        }
+                        if(devices[j].getBandwidthUsage() <= 0){
+                            continue;
                         }
                         Ap destinationAp = apManager.searchLeastAp(devices[j]);
                         if(destinationAp == null){
