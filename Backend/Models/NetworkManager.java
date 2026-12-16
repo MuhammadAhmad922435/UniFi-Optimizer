@@ -113,4 +113,26 @@ class NetworkManager{
 
             return false;
         }
+        public boolean autoConnect(String DevId){
+            if(DevId == null){
+                return false;
+            }
+            MobileDevices mobileDev = deviceManager.searchDevice(DevId);
+            if(mobileDev == null){
+                return false;
+            }
+            Ap bestAP = apManager.searchLeastAp(mobileDev);
+            if(bestAP == null){
+                return false;
+            }
+            String ApId = bestAP.getAp();
+            if(ApId == null){
+                return false;
+            }
+            boolean connectDevice = connectDevice(ApId, DevId);
+            if(connectDevice){
+                return true;
+            }
+            return false;
+        }
         }
