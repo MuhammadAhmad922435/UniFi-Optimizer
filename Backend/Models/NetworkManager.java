@@ -1,3 +1,5 @@
+
+
 class NetworkManager{
     private AccessPointManager apManager;
     private DeviceManager deviceManager;
@@ -121,6 +123,9 @@ class NetworkManager{
             if(mobileDev == null){
                 return false;
             }
+            if(mobileDev.getCurrentAp() != null){
+                return false;
+            }
             Ap bestAP = apManager.searchLeastAp(mobileDev);
             if(bestAP == null){
                 return false;
@@ -134,5 +139,84 @@ class NetworkManager{
                 return true;
             }
             return false;
+        }
+        public boolean updateDeviceBandwidth(String devId, double newBandwidth){
+
+         if(devId == null || devId.trim().isEmpty() ||
+         newBandwidth < 0 || !Double.isFinite(newBandwidth)){
+                return false;
+        }
+
+        MobileDevices device = deviceManager.searchDevice(devId);
+
+            if(device == null){
+               return false;
+            }
+
+        double oldBandwidth = device.getBandwidthUsage();
+        String currentAp = device.getCurrentAp();
+
+          if(currentAp == null){
+            device.updateBandwidthUsage(newBandwidth);
+                return true;
+        }
+
+        Ap AccessPoint = apManager.searchAp(currentAp);
+
+        if(AccessPoint == null){
+           return false;
+        }   
+
+        double updatedBandwidth = AccessPoint.getCurrBandWidth() - oldBandwidth + newBandwidth;
+
+            if(!Double.isFinite(updatedBandwidth) ||
+            updatedBandwidth < 0 || updatedBandwidth > AccessPoint.getMaxBandthWidth()){
+                return false;
+            }
+
+        device.updateBandwidthUsage(newBandwidth);
+        AccessPoint.setCurrentBandWidth(updatedBandwidth);
+
+            return true;
+        }
+        public boolean updateDeviceInteraction(String devId){
+
+         if(devId == null || devId.trim().isEmpty()){
+        return false;
+        }
+
+        MobileDevices device = deviceManager.searchDevice(devId);
+
+        if(device == null){
+           return false;
+        }
+
+        String currentAp = device.getCurrentAp();
+
+        if(currentAp == null){
+        return false;
+        }
+
+        Ap AccessPoint = apManager.searchAp(currentAp);
+
+        if(AccessPoint == null || !AccessPoint.checkIsOnline()){
+           return false;
+        }
+
+        device.updateInteractionCount();
+
+        return true;
+        }
+        public int optimizeNetwork(){
+            Object[] AccessPoints = apManager.getAllAccessPoints();
+            int transferCounter = 0;
+            for(int i = 0 ; i < AccessPoints.length ; i++){
+                Ap AccessPoint = (Ap)AccessPoints[i];
+                boolean checkOnline = AccessPoint.checkIsOnline();
+                boolean isOverLoad = AccessPoint.isOverLoad();
+                if(checkOnline && isOverLoad){
+                    
+                }
+            }
         }
         }

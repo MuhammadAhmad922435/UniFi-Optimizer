@@ -118,6 +118,9 @@ class AccessPointManager{
         return sum;
        
     }
+    public Object[] getAllAccessPoints(){
+    return e.values();
+        }
     public String getDisplayInfo() {
     Object[] accessPoints = e.values();
     StringBuilder info = new StringBuilder();
