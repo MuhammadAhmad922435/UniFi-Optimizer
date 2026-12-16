@@ -93,7 +93,9 @@ class NetworkManager{
             if(AccessPoint == null){
                 return false;
             }
-            if(AccessPoint.checkIsOnline() && AccessPoint.getAvailableDeviceCount() > 0 && AccessPoint.getAvailableBandWidth() >= dev.getBandwidthUsage()){
+            if(AccessPoint.checkIsOnline() && AccessPoint.getAvailableDeviceCount() > 0 && AccessPoint.getAvailableBandWidth() >= dev.getBandwidthUsage()
+            && AccessPoint.searchdevice(devId) == null
+            ){
                 boolean Disconnect = DisconnectDevice(devId);
                 if(!Disconnect){
                     return false;
@@ -102,7 +104,12 @@ class NetworkManager{
                 if(Connected){
                     return true;
                 }
+                boolean rollback = connectDevice(currentAp, devId);
+                if(rollback){
+                    return  false;
+                }
             }
+            
 
             return false;
         }
