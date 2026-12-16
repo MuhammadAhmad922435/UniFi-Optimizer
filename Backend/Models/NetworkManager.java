@@ -24,7 +24,7 @@ class NetworkManager{
         }
         boolean checkAdd = AccessPoint.addDevice(MobileDev);
         if(checkAdd){
-            AccessPoint.setCurrentBandWidth(ApBandwidth + MobileBandWidth);
+            AccessPoint.setCurrentBandWidth(AccessPoint.getCurrBandWidth() + MobileBandWidth);
             return true;
         }
         return false;
