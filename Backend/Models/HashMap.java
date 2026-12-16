@@ -17,6 +17,9 @@ public class HashMap<K, V> {
     private int size;
 
     public HashMap(int capacity) {
+        if(capacity <= 0){
+        throw new IllegalArgumentException("Invalid capacity");
+        }
         buckets = (Entry<K, V>[]) new Entry[capacity];
     }
 
@@ -26,14 +29,18 @@ public class HashMap<K, V> {
 
     
     private int indexFor(K key) {
+         if(key == null){
+            throw new IllegalArgumentException("Invalid key");
+        }
         return Math.floorMod(key.hashCode(), buckets.length);        
     }
 
    
     public void put(K key, V value) {
+        if(value == null){
+       throw new IllegalArgumentException("Invalid value");
+        }   
         int index = indexFor(key);
-
-        
         for (Entry<K, V> e = buckets[index]; e != null; e = e.next) {
             if (e.key.equals(key)) {
                 e.value = value;

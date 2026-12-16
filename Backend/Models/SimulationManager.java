@@ -65,6 +65,9 @@ class SimulationManager{
             return false;
         }
        searchedAp.setonline(status);
+       if(!status){
+        networkManager.handleOfflineAp(apId);
+        }
        return true;
     }
     public double generateRandomBandwidth(){

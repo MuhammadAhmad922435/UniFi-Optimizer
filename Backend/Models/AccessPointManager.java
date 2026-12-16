@@ -81,7 +81,7 @@ class AccessPointManager{
         int count = 0;
         for(int i = 0 ; i < devices.length ; i++){
             Ap device = (Ap) devices[i];
-            if(device.isOverLoad()){
+            if(device.isOverLoad() && device.checkIsOnline()){
                 count++;
             }
         }
@@ -107,6 +107,17 @@ class AccessPointManager{
         }
         return sum;
        
+    }
+    public double countOnlineMaxBandwidth(){
+    Object[] devices = e.values();
+    double sum = 0;
+    for(int i = 0; i < devices.length; i++){
+        Ap device = (Ap) devices[i];
+        if(device.checkIsOnline()){
+            sum += device.getMaxBandthWidth();
+            }
+        }
+    return sum;
     }
     public double countTotalBandWidthUsed(){
         Object[] devices = e.values();

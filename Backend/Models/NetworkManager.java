@@ -76,8 +76,14 @@ class NetworkManager{
                 return false;
             }
             boolean checkRemove = AccessPoint.removeDevice(Id);
-            if(checkRemove){
-                AccessPoint.setCurrentBandWidth(AccessPoint.getCurrBandWidth() - device.getBandwidthUsage());
+                if(checkRemove){
+                double remainingBandwidth =
+                    AccessPoint.getCurrBandWidth() - device.getBandwidthUsage();
+                    if(AccessPoint.getDeviceCount() == 0){
+                        remainingBandwidth = 0;
+                    }
+
+                AccessPoint.setCurrentBandWidth(remainingBandwidth);
                 return true;
             }
             return false;

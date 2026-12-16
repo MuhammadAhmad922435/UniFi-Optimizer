@@ -15,14 +15,15 @@ class NetworkStatics{
     }
     public double getNetworkLoad(){
         double used = apManager.countTotalBandWidthUsed();
-        double total = apManager.countOverallMaxBandWidth();
+        double total = apManager.countOnlineMaxBandwidth();
         if(total <= 0){
             return 0;
         }
         return(used / total) * 100;
     }
     public double getNetworkAvailableBandwidth(){
-        return apManager.countOverallMaxBandWidth() - apManager.countTotalBandWidthUsed();
+        return apManager.countOnlineMaxBandwidth()
+           - apManager.countTotalBandWidthUsed();
     }
     public double getOverloadApPercentage(){
         double overloaded = apManager.countOverloadAp();
