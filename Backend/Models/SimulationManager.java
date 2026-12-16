@@ -56,6 +56,24 @@ class SimulationManager{
         }
         int countfailedMobile =  count - countAddMobiles;
     }
+
+    public boolean connectDevice(String ApId , String devId){
+        if(ApId == null || devId == null){
+            return false;
+        }
+        Ap AccessPoint = apManager.searchAp(ApId);
+        MobileDevices MobileDev = devManager.searchDevice(devId);
+        if(AccessPoint ==  null || MobileDev  == null){
+            return false;
+        }
+        double ApBandwidth = AccessPoint.getAvailableBandWidth();
+        double MobileBandWidth = MobileDev.getBandwidthUsage();
+        if(ApBandwidth < MobileBandWidth){
+            return false;
+        }
+        AccessPoint.addDevice(MobileDev);
+
+    }
     
     public boolean simulateApStatus(String apId , boolean status){
         if(apId == null){
