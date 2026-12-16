@@ -53,6 +53,11 @@ class AccessPointManager{
         return e.size();
     }
 
+    /** Returns a snapshot of the currently registered access points. */
+    public Object[] getAllAccessPoints(){
+        return e.values();
+    }
+
     public Ap searchLeastAp(MobileDevices device){
         if(device ==null){
             return null;
