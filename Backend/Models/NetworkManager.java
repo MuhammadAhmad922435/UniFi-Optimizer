@@ -8,6 +8,9 @@ class NetworkManager{
             if(apManager != null && deviceManager != null){
                 this.deviceManager = deviceManager;
                 this.apManager = apManager;
+            }
+            else{
+                throw new IllegalArgumentException("invalid values");
             }  
     }
     public boolean connectDevice(String ApId , String devId){
