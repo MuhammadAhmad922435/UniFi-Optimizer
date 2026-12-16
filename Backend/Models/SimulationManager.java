@@ -56,7 +56,6 @@ class SimulationManager{
         }
         int countfailedMobile =  count - countAddMobiles;
     }
-    
     public boolean simulateApStatus(String apId , boolean status){
         if(apId == null){
             return false;
