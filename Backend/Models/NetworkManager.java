@@ -215,8 +215,27 @@ class NetworkManager{
                 boolean checkOnline = AccessPoint.checkIsOnline();
                 boolean isOverLoad = AccessPoint.isOverLoad();
                 if(checkOnline && isOverLoad){
-                    
+                    MobileDevices[] devices = AccessPoint.getDevicesesByBandwidth();
+                    for(int j  = 0 ; i < devices.length ; j++){
+                        if(!AccessPoint.isOverLoad()){
+                            break;
+                        }
+                        Ap destinationAp = apManager.searchLeastAp(devices[j]);
+                        if(destinationAp == null){
+                            continue;
+                        }
+                        double projectOverload = ((destinationAp.getCurrBandWidth() + devices[j].getBandwidthUsage()) 
+                        / destinationAp.getMaxBandthWidth()) * 100 ;
+                        if(projectOverload >= 80){
+                            continue;
+                        }
+                        boolean transfered = TransferDevice(devices[j].getDeviceId(), destinationAp.getAp());
+                        if(transfered){
+                            transferCounter++;
+                        }
+                    }
                 }
             }
+            return transferCounter;
         }
         }

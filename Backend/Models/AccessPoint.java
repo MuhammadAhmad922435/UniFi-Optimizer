@@ -1,3 +1,6 @@
+import java.util.Arrays;
+import java.util.Comparator;
+
 class Ap{
     private String ap;
     private String apName;
@@ -205,5 +208,19 @@ class Ap{
     }
 
     return info.toString();
+}
+public MobileDevices[] getDevicesesByBandwidth(){
+    MobileDevices[] devices = new MobileDevices[getDeviceCount()];
+    MobileDevices curr = checkFirst();
+    int index = 0;
+    while (curr != null) { 
+        devices[index] = curr;
+        index++;
+        curr = curr.next;
+    }
+    Arrays.sort(devices, Comparator
+    .comparingDouble(MobileDevices::getBandwidthUsage)
+    .thenComparingInt(MobileDevices::getInteractionCount));
+    return devices;
 }
 }
