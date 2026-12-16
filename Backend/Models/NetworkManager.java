@@ -8,11 +8,24 @@ class NetworkManager{
                 this.apManager = apManager;
             }  
     }
-    public boolean connectDevice(String ApId ,String devId){
-        if(ApId == null || devId == null || ApId.trim().isEmpty() || devId.trim().isEmpty()){
+    public boolean connectDevice(String ApId , String devId){
+        if(ApId == null || devId == null){
             return false;
         }
+        Ap AccessPoint = apManager.searchAp(ApId);
+        MobileDevices MobileDev = deviceManager.searchDevice(devId);
+        if(AccessPoint ==  null || MobileDev  == null){
+            return false;
         }
+        double ApBandwidth = AccessPoint.getAvailableBandWidth();
+        double MobileBandWidth = MobileDev.getBandwidthUsage();
+        if(ApBandwidth < MobileBandWidth){
+            return false;
+        }
+        AccessPoint.addDevice(MobileDev);
+        return true;
+    }
+    
 
         public boolean deleteMobileDevice(MobileDevices device){
             if(device == null){
