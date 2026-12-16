@@ -1,5 +1,4 @@
-package Frontend;
-import Backend.Models.*;
+
 import javax.swing.SwingUtilities;
 public final class Main {
     private Main() { }
