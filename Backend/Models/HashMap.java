@@ -26,7 +26,7 @@ public class HashMap<K, V> {
 
     
     private int indexFor(K key) {
-        return Math.floorMod(key.hashCode(), buckets.length);
+        return Math.floorMod(key.hashCode(), buckets.length);        
     }
 
    
@@ -47,7 +47,8 @@ public class HashMap<K, V> {
     }
 
     
-    public V get(K key) {
+    public V get(K key) 
+    {
         int index = indexFor(key);
         for (Entry<K, V> e = buckets[index]; e != null; e = e.next) {
             if (e.key.equals(key)) {

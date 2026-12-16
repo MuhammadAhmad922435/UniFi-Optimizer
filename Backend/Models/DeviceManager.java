@@ -2,13 +2,15 @@ public class DeviceManager
 {
     private HashMap<String, MobileDevices> devices;
 
-    public DeviceManager(int capacity) {
-    if (capacity <= 0) {
-        throw new IllegalArgumentException("Invalid capacity");
-    }
+    public DeviceManager(int capacity) 
+    {
+        if (capacity <= 0) 
+        {
+            throw new IllegalArgumentException("Invalid capacity");
+        }
 
     devices = new HashMap<>(capacity);
-}
+    }
 
 public boolean addMobileDevice(MobileDevices device) {
 
