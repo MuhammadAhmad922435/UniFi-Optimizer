@@ -54,4 +54,27 @@ class NetworkManager{
             return false;
 
         }
+        public boolean DisconnectDevice(String Id){
+            if(Id == null){
+                return false;
+            }
+            MobileDevices device = deviceManager.searchDevice(Id);
+            if(device == null){
+                return false;
+            }
+            String Ap = device.getCurrentAp();
+            if(Ap == null){
+                return false;
+            }
+            Ap AccessPoint = apManager.searchAp(Ap);
+            if(AccessPoint == null){
+                return false;
+            }
+            boolean checkRemove = AccessPoint.removeDevice(Id);
+            if(checkRemove){
+                AccessPoint.setCurrentBandWidth(AccessPoint.getCurrBandWidth() - device.getBandwidthUsage());
+                return true;
+            }
+            return false;
+        }
         }
