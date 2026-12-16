@@ -139,7 +139,4 @@ class AccessPointManager{
 
     return info.toString();
 }
-public Object[] getAllAccessPoints() {
-    return e.values();
-}
 }
