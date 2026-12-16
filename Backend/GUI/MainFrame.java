@@ -119,13 +119,11 @@ public class MainFrame extends JFrame {
         return panel;
     }
 
+    private final TopologyPanel topologyPanel = new TopologyPanel(controller);
+
     private JPanel buildTopology() {
         JPanel panel = screen("Network Topology");
-        topologyText.setEditable(false);
-        topologyText.setBackground(Theme.SURFACE);
-        topologyText.setForeground(Theme.TEXT);
-        topologyText.setFont(new Font("Monospaced", Font.PLAIN, 13));
-        panel.add(new JScrollPane(topologyText), BorderLayout.CENTER);
+        panel.add(new JScrollPane(topologyPanel), BorderLayout.CENTER);
         return panel;
     }
 
@@ -328,7 +326,7 @@ public class MainFrame extends JFrame {
             out.append("\n");
         }
         if (aps.length == 0) out.append("No access points yet. Open Simulation to generate access points and devices.");
-        topologyText.setText(out.toString());
+        topologyPanel.repaint();
         activityText.setText(joinActivity());
     }
 
