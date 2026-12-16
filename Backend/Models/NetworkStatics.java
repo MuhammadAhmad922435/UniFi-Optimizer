@@ -1,4 +1,3 @@
-package Backend.Models;
 public class NetworkStatics{
     private AccessPointManager apManager;
     public NetworkStatics(AccessPointManager apManager){

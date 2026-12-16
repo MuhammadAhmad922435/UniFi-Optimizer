@@ -1,5 +1,3 @@
-package Backend.Models;
-
 public class AccessPointManager{
 
     private HashMap<String, Ap> e ;

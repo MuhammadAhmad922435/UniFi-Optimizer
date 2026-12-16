@@ -1,4 +1,3 @@
-package Backend.Models;
 public class DeviceManager{
     private HashMap<String, MobileDevices> devices;
 

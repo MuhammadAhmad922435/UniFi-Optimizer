@@ -1,5 +1,3 @@
-package Backend.Models;
-
 public class NetworkManager{
     private AccessPointManager apManager;
     private DeviceManager deviceManager;
