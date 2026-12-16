@@ -27,7 +27,7 @@ class NetworkStatics{
     }
     public double getOverloadApPercentage(){
         double overloaded = apManager.countOverloadAp();
-        double total = apManager.getApCount();
+        double total = apManager.countOnlineAp();
 
         if(total == 0){
            return 0.0;
@@ -73,7 +73,10 @@ class NetworkStatics{
     info.append("Maximum Bandwidth: ")
         .append(apManager.countOverallMaxBandWidth())
         .append(" Mbps\n");
-
+    info.append("Online Maximum Bandwidth: ")
+        .append(apManager.countOnlineMaxBandwidth())
+        .append(" Mbps\n");
+        
     info.append("Used Bandwidth: ")
         .append(apManager.countTotalBandWidthUsed())
         .append(" Mbps\n");

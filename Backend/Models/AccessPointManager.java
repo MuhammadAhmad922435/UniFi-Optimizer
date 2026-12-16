@@ -124,7 +124,9 @@ class AccessPointManager{
         double sum = 0;
         for(int i = 0 ; i < devices.length ; i++){
             Ap device = (Ap) devices[i];
-            sum = sum + device.getCurrBandWidth();
+            if(device.checkIsOnline()){
+            sum += device.getCurrBandWidth();
+            }
         }
         return sum;
        
