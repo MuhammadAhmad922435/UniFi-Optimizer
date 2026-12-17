@@ -1,5 +1,4 @@
-public class DeviceManager 
-{
+public class DeviceManager{
     private HashMap<String, MobileDevices> devices;
 
     public DeviceManager(int capacity) 

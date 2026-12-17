@@ -1,4 +1,5 @@
-class SimulationManager{
+
+public class SimulationManager{
     private AccessPointManager apManager;
     private DeviceManager devManager;
     private NetworkManager networkManager;
@@ -65,10 +66,98 @@ class SimulationManager{
             return false;
         }
        searchedAp.setonline(status);
+       if(!status){
+        networkManager.handleOfflineAp(apId);
+        }
        return true;
     }
     public double generateRandomBandwidth(){
     int randomvalue =(int)(Math.random() * 21);
     return randomvalue + 5;
+}
+public int connectSampleDevices(){
+    Object[] devices = devManager.getAllDevices();
+    int connectedCount = 0;
+    for(int i = 0; i < devices.length; i++){
+        MobileDevices device = (MobileDevices) devices[i];
+        if(device.getCurrentAp() == null){
+            if(networkManager.autoConnect(device.getDeviceId())){
+                connectedCount++;
+            }
+        }
+    }
+    return connectedCount;
+}
+public int simulateBandwidthUsage(){
+    Object[] devices = devManager.getAllDevices();
+    int updatedCount = 0;
+    for(int i = 0; i < devices.length; i++){
+        MobileDevices device = (MobileDevices) devices[i];
+        if(device.getCurrentAp() == null){
+            continue;
+        }
+        Ap AccessPoint = apManager.searchAp(device.getCurrentAp());
+        if(AccessPoint == null || !AccessPoint.checkIsOnline()){
+            continue;
+        }
+        double newBandwidth = generateRandomBandwidth();
+        if(networkManager.updateDeviceBandwidth(device.getDeviceId(), newBandwidth)){
+            updatedCount++;
+        }
+    }
+    return updatedCount;
+}public int simulateInteractions(){
+    Object[] devices = devManager.getAllDevices();
+    int totalInteractions = 0;
+    for(int i = 0; i < devices.length; i++){
+        MobileDevices device = (MobileDevices) devices[i];
+        if(device.getCurrentAp() == null){
+            continue;
+        }
+        int interactions = (int)(Math.random() * 5) + 1;
+        for(int j = 0; j < interactions; j++){
+            if(networkManager.updateDeviceInteraction(device.getDeviceId())){
+                totalInteractions++;
+            }
+            else{
+                break;
+            }
+        }
+    }
+    return totalInteractions;
+}
+public boolean createOverloadScenario(String apId){
+    if(apId == null || apId.trim().isEmpty()){
+        return false;
+    }
+    Ap AccessPoint = apManager.searchAp(apId);
+    if(AccessPoint == null || !AccessPoint.checkIsOnline()){
+        return false;
+    }
+    if(AccessPoint.isOverLoad()){
+        return true;
+    }
+    MobileDevices[] devices = AccessPoint.getDevicesByBandwidth();
+    if(devices.length == 0){
+        return false;
+    }
+    double targetBandwidth = AccessPoint.getMaxBandthWidth() * 0.85;
+    double additionalBandwidth = targetBandwidth - AccessPoint.getCurrBandWidth();
+    MobileDevices device = devices[devices.length - 1];
+    double newBandwidth = device.getBandwidthUsage() + additionalBandwidth;
+    boolean updated = networkManager.updateDeviceBandwidth(device.getDeviceId(), newBandwidth);
+    return updated && AccessPoint.isOverLoad();
+}public boolean resetSimulation(){
+    Object[] devices = devManager.getAllDevices();
+    for(int i = 0; i < devices.length; i++){
+        MobileDevices device = (MobileDevices) devices[i];
+        networkManager.deleteMobileDevice(device);
+    }
+    Object[] accessPoints = apManager.getAllAccessPoints();
+    for(int i = 0; i < accessPoints.length; i++){
+        Ap AccessPoint = (Ap) accessPoints[i];
+        apManager.removeAp(AccessPoint.getAp());
+    }
+    return devManager.getDeviceCount() == 0 && apManager.getApCount() == 0;
 }
 }

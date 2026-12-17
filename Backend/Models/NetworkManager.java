@@ -1,4 +1,4 @@
-class NetworkManager{
+public class NetworkManager{
     private AccessPointManager apManager;
     private DeviceManager deviceManager;
         
@@ -6,6 +6,9 @@ class NetworkManager{
             if(apManager != null && deviceManager != null){
                 this.deviceManager = deviceManager;
                 this.apManager = apManager;
+            }
+            else{
+                throw new IllegalArgumentException("invalid values");
             }  
     }
     public boolean connectDevice(String ApId , String devId){
@@ -71,8 +74,14 @@ class NetworkManager{
                 return false;
             }
             boolean checkRemove = AccessPoint.removeDevice(Id);
-            if(checkRemove){
-                AccessPoint.setCurrentBandWidth(AccessPoint.getCurrBandWidth() - device.getBandwidthUsage());
+                if(checkRemove){
+                double remainingBandwidth =
+                    AccessPoint.getCurrBandWidth() - device.getBandwidthUsage();
+                    if(AccessPoint.getDeviceCount() == 0){
+                        remainingBandwidth = 0;
+                    }
+
+                AccessPoint.setCurrentBandWidth(remainingBandwidth);
                 return true;
             }
             return false;
@@ -121,6 +130,9 @@ class NetworkManager{
             if(mobileDev == null){
                 return false;
             }
+            if(mobileDev.getCurrentAp() != null){
+                return false;
+            }
             Ap bestAP = apManager.searchLeastAp(mobileDev);
             if(bestAP == null){
                 return false;
@@ -134,5 +146,129 @@ class NetworkManager{
                 return true;
             }
             return false;
+        }
+        public boolean updateDeviceBandwidth(String devId, double newBandwidth){
+
+         if(devId == null || devId.trim().isEmpty() ||
+         newBandwidth < 0 || !Double.isFinite(newBandwidth)){
+                return false;
+        }
+
+        MobileDevices device = deviceManager.searchDevice(devId);
+
+            if(device == null){
+               return false;
+            }
+
+        double oldBandwidth = device.getBandwidthUsage();
+        String currentAp = device.getCurrentAp();
+
+          if(currentAp == null){
+            device.updateBandwidthUsage(newBandwidth);
+                return true;
+        }
+
+        Ap AccessPoint = apManager.searchAp(currentAp);
+
+        if(AccessPoint == null){
+           return false;
+        }   
+
+        double updatedBandwidth = AccessPoint.getCurrBandWidth() - oldBandwidth + newBandwidth;
+
+            if(!Double.isFinite(updatedBandwidth) ||
+            updatedBandwidth < 0 || updatedBandwidth > AccessPoint.getMaxBandthWidth()){
+                return false;
+            }
+
+        device.updateBandwidthUsage(newBandwidth);
+        AccessPoint.setCurrentBandWidth(updatedBandwidth);
+
+            return true;
+        }
+        public boolean updateDeviceInteraction(String devId){
+
+         if(devId == null || devId.trim().isEmpty()){
+        return false;
+        }
+
+        MobileDevices device = deviceManager.searchDevice(devId);
+
+        if(device == null){
+           return false;
+        }
+
+        String currentAp = device.getCurrentAp();
+
+        if(currentAp == null){
+        return false;
+        }
+
+        Ap AccessPoint = apManager.searchAp(currentAp);
+
+        if(AccessPoint == null || !AccessPoint.checkIsOnline()){
+           return false;
+        }
+
+        device.updateInteractionCount();
+
+        return true;
+        }
+        public int optimizeNetwork(){
+            Object[] AccessPoints = apManager.getAllAccessPoints();
+            int transferCounter = 0;
+            for(int i = 0 ; i < AccessPoints.length ; i++){
+                Ap AccessPoint = (Ap)AccessPoints[i];
+                boolean checkOnline = AccessPoint.checkIsOnline();
+                boolean isOverLoad = AccessPoint.isOverLoad();
+                if(checkOnline && isOverLoad){
+                    MobileDevices[] devices = AccessPoint.getDevicesByBandwidth();
+                    for(int j  = 0 ; j < devices.length ; j++){
+                        if(!AccessPoint.isOverLoad()){
+                            break;
+                        }
+                        if(devices[j].getBandwidthUsage() <= 0){
+                            continue;
+                        }
+                        Ap destinationAp = apManager.searchLeastAp(devices[j]);
+                        if(destinationAp == null){
+                            continue;
+                        }
+                        double projectOverload = ((destinationAp.getCurrBandWidth() + devices[j].getBandwidthUsage()) 
+                        / destinationAp.getMaxBandthWidth()) * 100 ;
+                        if(projectOverload >= 80){
+                            continue;
+                        }
+                        boolean transfered = TransferDevice(devices[j].getDeviceId(), destinationAp.getAp());
+                        if(transfered){
+                            transferCounter++;
+                        }
+                    }
+                }
+            }
+            return transferCounter;
+        }
+        public int handleOfflineAp(String apId){
+            if(apId == null || apId.trim().isEmpty()){
+                 return 0;
+              }
+             Ap AccessPoint = apManager.searchAp(apId);
+                if(AccessPoint == null || AccessPoint.checkIsOnline()){
+                   return 0;
+                 }
+            MobileDevices[] devices = AccessPoint.getDevicesByBandwidth();
+            int transferCounter = 0;
+            for(int i = 0; i < devices.length; i++){
+           String devId = devices[i].getDeviceId();
+            boolean disconnected = DisconnectDevice(devId);
+            if(!disconnected){
+            continue;
+           }
+           boolean connected = autoConnect(devId);
+           if(connected){
+            transferCounter++;
+            }
+        }
+           return transferCounter;
         }
         }

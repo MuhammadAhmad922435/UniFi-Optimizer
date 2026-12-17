@@ -1,4 +1,7 @@
-class Ap{
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class Ap{
     private String ap;
     private String apName;
     private String macAddress;
@@ -206,5 +209,18 @@ class Ap{
 
     return info.toString();
 }
-
+public MobileDevices[] getDevicesByBandwidth(){
+    MobileDevices[] devices = new MobileDevices[getDeviceCount()];
+    MobileDevices curr = checkFirst();
+    int index = 0;
+    while (curr != null) { 
+        devices[index] = curr;
+        index++;
+        curr = curr.next;
+    }
+    Arrays.sort(devices, Comparator
+    .comparingDouble(MobileDevices::getBandwidthUsage)
+    .thenComparingInt(MobileDevices::getInteractionCount));
+    return devices;
+}
 }

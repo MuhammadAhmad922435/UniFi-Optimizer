@@ -1,4 +1,4 @@
-class NetworkStatics{
+public class NetworkStatics{
     private AccessPointManager apManager;
     public NetworkStatics(AccessPointManager apManager){
         if(apManager != null){
@@ -15,18 +15,19 @@ class NetworkStatics{
     }
     public double getNetworkLoad(){
         double used = apManager.countTotalBandWidthUsed();
-        double total = apManager.countOverallMaxBandWidth();
+        double total = apManager.countOnlineMaxBandwidth();
         if(total <= 0){
             return 0;
         }
         return(used / total) * 100;
     }
     public double getNetworkAvailableBandwidth(){
-        return apManager.countOverallMaxBandWidth() - apManager.countTotalBandWidthUsed();
+        return apManager.countOnlineMaxBandwidth()
+           - apManager.countTotalBandWidthUsed();
     }
     public double getOverloadApPercentage(){
         double overloaded = apManager.countOverloadAp();
-        double total = apManager.getApCount();
+        double total = apManager.countOnlineAp();
 
         if(total == 0){
            return 0.0;
@@ -71,6 +72,9 @@ class NetworkStatics{
 
     info.append("Maximum Bandwidth: ")
         .append(apManager.countOverallMaxBandWidth())
+        .append(" Mbps\n");
+    info.append("Online Maximum Bandwidth: ")
+        .append(apManager.countOnlineMaxBandwidth())
         .append(" Mbps\n");
 
     info.append("Used Bandwidth: ")
